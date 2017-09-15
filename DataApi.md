@@ -2,9 +2,9 @@
 
 ### 基本类型
 
-| 字段类型   | 类型     | 说明                                       |
-| ------ | ------ | ---------------------------------------- |
-| code   | String | 代码，格式：交易所标准代码 + '.' + 交易所编号。**交易所标准代码区分大小写**<br> 例子：000001.SH, 000001.SZ， IF1709.CFE，rb1801.SHF<br>br>交易所编号: <li>SH -- 上交所 <li>SZ -- 深交所 <li>CFE -- 中金所<li>SHF -- 上期所 <li>DCE -- 大商所 <li>CZC -- 郑商所 |
+| 字段类型   | 类型     | 说明   |
+| ------ | ------ | --- |
+| code   | String | 代码，格式：交易所标准代码 + '.' + 交易所编号。<br>**交易所标准代码区分大小写**<br> 例子：000001.SH, 000001.SZ， IF1709.CFE，rb1801.SHF<br>br>交易所编号: <li>SH -- 上交所 <li>SZ -- 深交所 <li>CFE -- 中金所<li>SHF -- 上期所 <li>DCE -- 大商所 <li>CZC -- 郑商所 |
 | date   | Int    | 日期, 格式:yyymmdd 如 20170913                |
 | time   | Int    | 时间, 精度到毫秒, 格式 hhmmssSSS <br>例子：214901000 表示 21:49:01.000 |
 | 金额     | Double | 单位为元                                     |
@@ -92,14 +92,15 @@
 ```
 ## 接口
 
-函数的返回值为一个数组，第一个值为该函数的执行结果，第一个值为错误信息。如果第一个值不存在（python中为None, scala中为null），第二个值为出错原因。
-```Python
-q, msg = dapi.quote('000001.SH')
-if not q :
-	print "Error", msg
-else:
-	do something
-```
+> 函数的返回值是一个长度为2的数组，第一个值为该函数的执行结果，第一个值为错误信息。如果第一个值不存在（python中为None, scala中为null），第二个值为出错原因。
+> ```Python
+> q, msg = dapi.quote('000001.SH')
+> if not q :
+> 	print "Error", msg
+> else:
+> 	do something
+>```
+
 ### 初始化
 
 通过TQuantApi对象得到DataApi对象。TQuantApi中维持一个TCP通道，DataApi和TradeApi可以共用该通道。
@@ -115,13 +116,13 @@ tqapi = new xtz.tquant.api.scala.TQuantApi("tcp://127.0.0.1:1001")
 dapi = tqapi.dataApi
 ```
 
-###  行情快照
+### 取行情快照
 ```scala
 def quote (code: String) : (MarketQuote, String)
 ```
 取最新的行情
 
-### K线
+### 取K线
 ```scala
 def bar (code : String,
          cycle : String,
@@ -147,7 +148,7 @@ def bar (code : String,
   * 某分钟或某天没有交易，以上个Bar的close价格填充该bar的 open,high,low,close，volume和turnover设为0，oi 为上个bar的oi
 
 
-### tick  
+### 取tick  
 ```scala
 def tick(code: String, trading_day : Int = 0) : (Seq[MarketQuote], String)
 ```
@@ -158,7 +159,7 @@ def tick(code: String, trading_day : Int = 0) : (Seq[MarketQuote], String)
 * trading_day   交易日
 
 
-##subscribe & unsubscribe
+## subscribe & unsubscribe
 ```scala
 def subscribe(codes: Seq[String]) : (Seq[String], String)
 ```
@@ -172,7 +173,7 @@ def unsubscribe(codes: Seq[String]) : (Seq[String], String)
 
 ```Python
 codes, msg = dapi.subscribe(None)
-if not code:
+if not codes:
 	dapi.unsubscribe(codes)
 ```
 
