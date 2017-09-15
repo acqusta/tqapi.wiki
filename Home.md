@@ -6,11 +6,11 @@ TQuant为自用的量化交易平台，目前完成了行情和交易模块。�
 
 tqc-api 为远程客户端的API，它有两个接口：行情接口和交易接口。
 
-# 行情接口
+## 行情接口
 * [DataApi](DataApi)
 * Python 例子
 * Scala 例子
 
-# 交易接口
+## 交易接口
 * TradeApi
 * 例子
