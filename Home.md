@@ -4,11 +4,9 @@ TQuant目前提供行情和交易服务。服务部署在阿里云平台，用�
 
 
 # 行情接口
-* [DataApi](DataApi.md)
+* [DataApi](DataApi)
 * Python 例子
 * Scala 例子
-
-
 
 # 交易接口
 * TradeApi
