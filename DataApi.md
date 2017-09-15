@@ -13,7 +13,7 @@
 
 ### 行情快照
 ```scala
- 	class MarketQuote (
+     class MarketQuote (
         code        : String  ,    // 证券代码
         date        : Int     ,    // 行情日期
         time        : Int     ,    // 行情时间
@@ -76,7 +76,7 @@
 ```
 ### K线
 ```scala
-    case class Bar (
+    class Bar (
         code            : String ,  // 证券代码
         date            : Int    ,  // 行情日期
         time            : Int    ,  // 行情时间
@@ -92,8 +92,10 @@
 ```
 ## 接口
 
-> 函数的返回值是一个长度为2的数组，第一个值为该函数的执行结果，第一个值为错误信息。如果第一个值不存在（python中为None, scala中为null），第二个值为出错原因。
+> 为简化错误处理，接口方法不同过抛异常来通知出错，而把错误消息通过返回值返回给用户。函数的返回值是一个长度为2的数组（执行结果，错误消息）。如果第一个值不存在（python中为None, scala中为null），第二个值为出错原因。
+> 
 > ```Python
+> Python 例子：
 > q, msg = dapi.quote('000001.SH')
 > if not q :
 > 	print "Error", msg
@@ -221,6 +223,5 @@ def set_error_mode(self, mode) : pass
 * mode
    * "inline"           通过返回值返回错误消息，缺省模式
    * “exception"    通过异常通知错误，返回值中只有函数结果，适用于Python的交互模式
-
 
 
