@@ -1,30 +1,48 @@
-> 基本类型
->
-> | 字段类型   | 类型     | 说明   |
-> | ------ | ------ | --- |
-> | code   | String | 代码，格式：交易所标准代码 + '.' + 交易所编号。<br>**交易所标准代码区分大小写**<br> 例子：000001.SH, 000001.SZ， IF1709.CFE，rb1801.SHF<br>br>交易所编号: <li>SH -- 上交所 <li>SZ -- 深交所 <li>CFE -- 中金所<li>SHF -- 上期所 <li>DCE -- 大商所 <li>CZC -- 郑商所 |
-> | date   | Int    | 日期, 格式:yyymmdd 如 20170913                |
-> | time   | Int    | 时间, 精度到毫秒, 格式 hhmmssSSS <br>例子：214901000 表示 21:49:01.000 |
-> | 金额     | Double | 单位为元                                     |
-> | Volume | Long   | 64位整数                                    |
+> 函数声明以scala语法描述，强类型语言便于描述参数类型和返回值
 
-> 函数调用出错处理
->
-> 为简化错误处理，接口方法不通过抛异常来通知用户出错，而把错误消息通过返回值返回给用户。函数的返回值是一个长度为2的数组（执行结果，错误消息）。如果第一个值不存在（python中为None, scala中为null），第二个值为出错原因。
-> 
-> ```Python
-> Python 例子：
-> q, msg = dapi.quote('000001.SH')
-> if not q :
-> 	print "Error", msg
-> else:
-> 	do something
->```
+```scala
+trait DataApi {
+    def tick(code: String, trading_day : Int = 0) : (Seq[MarketQuote], String)
+    def bar (code : String, cycle : String, trading_day: Int = 0, price_adj : String = "") : (Seq[Bar], String)
+    def quote (code: String) : (MarketQuote, String)
+    def subscribe(codes: Seq[String]) : (Seq[String], String)
+    def unsubscribe(codes: Seq[String]) : (Seq[String], String)
+    def setCallback(callback : Callback)
+}
+
+trait Callback {
+    def onMarketQuote(quote : MarketQuote)
+    def onBar(cycle: String, bar : Bar)
+}
+```
+### 字段说明
+
+| 字段类型   | 类型     | 说明   |
+| ------ | ------ | --- |
+| code   | String | 代码，格式：交易所标准代码 + '.' + 交易所编号。<br>**交易所标准代码区分大小写**<br> 例子：000001.SH, 000001.SZ， IF1709.CFE，rb1801.SHF<br>br>交易所编号: <li>SH -- 上交所 <li>SZ -- 深交所 <li>CFE -- 中金所<li>SHF -- 上期所 <li>DCE -- 大商所 <li>CZC -- 郑商所 |
+| date   | Int    | 日期, 格式:yyymmdd 如 20170913                |
+| time   | Int    | 时间, 精度到毫秒, 格式 hhmmssSSS <br>例子：214901000 表示 21:49:01.000 |
+| 金额     | Double | 单位为元                                     |
+| Volume | Long   | 64位整数                                    |
+
+### 函数调用出错处理
+
+为简化错误处理，接口方法不通过抛异常来通知用户出错，而把错误消息通过返回值返回给用户。函数的返回值是一个长度为2的数组（执行结果，错误消息）。如果第一个值不存在（python中为None, scala中为null），第二个值为出错原因。
+ 
+Python 例子：
+
+```Python
+q, msg = dapi.quote('000001.SH')
+if not q :
+    print "Error", msg
+else:
+    do something
+```
 
 
 ### 初始化
 
-通过TQuantApi对象得到DataApi对象。TQuantApi中维持一个TCP通道，DataApi和TradeApi可以共用该通道。
+通过TQuantApi对象得到DataApi对象。TQuantApi中维持一个TCP连接，DataApi和TradeApi可以共用该连接。
 
 Python 代码
 ```Python
