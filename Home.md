@@ -18,5 +18,5 @@ tqc-api 为远程客户端的API，它有两个接口：行情接口和交易接
 * Scala 例子
 
 ## 交易接口
-* TradeApi
+* [TradeApi](TradeApi)
 * 例子
