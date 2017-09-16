@@ -1,17 +1,46 @@
-## 数据结构
+> 出错处理
+>
+> 为简化错误处理，接口方法不同过抛异常来通知出错，而把错误消息通过返回值返回给用户。函数的返回值是一个长度为2的数组（执行结果，错误消息）。如果第一个值不存在（python中为None, scala中为null），第二个值为出错原因。
+> 
+> ```Python
+> Python 例子：
+> q, msg = dapi.quote('000001.SH')
+> if not q :
+> 	print "Error", msg
+> else:
+> 	do something
+>```
 
-### 基本类型
+> 基本类型
+>
+> | 字段类型   | 类型     | 说明   |
+> | ------ | ------ | --- |
+> | code   | String | 代码，格式：交易所标准代码 + '.' + 交易所编号。<br>**交易所标准代码区分大小写**<br> 例子：000001.SH, 000001.SZ， IF1709.CFE，rb1801.SHF<br>br>交易所编号: <li>SH -- 上交所 <li>SZ -- 深交所 <li>CFE -- 中金所<li>SHF -- 上期所 <li>DCE -- 大商所 <li>CZC -- 郑商所 |
+> | date   | Int    | 日期, 格式:yyymmdd 如 20170913                |
+> | time   | Int    | 时间, 精度到毫秒, 格式 hhmmssSSS <br>例子：214901000 表示 21:49:01.000 |
+> | 金额     | Double | 单位为元                                     |
+> | Volume | Long   | 64位整数                                    |
 
-| 字段类型   | 类型     | 说明   |
-| ------ | ------ | --- |
-| code   | String | 代码，格式：交易所标准代码 + '.' + 交易所编号。<br>**交易所标准代码区分大小写**<br> 例子：000001.SH, 000001.SZ， IF1709.CFE，rb1801.SHF<br>br>交易所编号: <li>SH -- 上交所 <li>SZ -- 深交所 <li>CFE -- 中金所<li>SHF -- 上期所 <li>DCE -- 大商所 <li>CZC -- 郑商所 |
-| date   | Int    | 日期, 格式:yyymmdd 如 20170913                |
-| time   | Int    | 时间, 精度到毫秒, 格式 hhmmssSSS <br>例子：214901000 表示 21:49:01.000 |
-| 金额     | Double | 单位为元                                     |
-| Volume | Long   | 64位整数                                    |
+### 初始化
 
+通过TQuantApi对象得到DataApi对象。TQuantApi中维持一个TCP通道，DataApi和TradeApi可以共用该通道。
 
-### 行情快照
+Python 代码
+```Python
+tqapi = tquant_api.TQuantApi("tcp://127.0.0.1:1001")
+dapi = tqapi.data_api
+```
+Scala代码
+```scala
+tqapi = new xtz.tquant.api.scala.TQuantApi("tcp://127.0.0.1:1001")
+dapi = tqapi.dataApi
+```
+
+### 取行情快照
+```scala
+def quote (code: String) : (MarketQuote, String)
+```
+取最新的行情
 ```scala
      class MarketQuote (
         code        : String  ,    // 证券代码
@@ -74,7 +103,16 @@
         pre_oi      : Long       // Pre-OpenInterest   昨未平仓量
     )
 ```
-### K线
+### 取K线
+```scala
+def bar (code : String,
+         cycle : String,
+         trading_day: Int = 0,
+         price_adj : String = "",
+         align : Boolean = True) : (Seq[Bar], String)
+```
+取当天的实时bar或者某个交易日的bar。Scala返回Bar的数组，Python返回Pandas.DataFrame.
+
 ```scala
     class Bar (
         code            : String ,  // 证券代码
@@ -90,49 +128,7 @@
         oi              : Long      // bar结束时的总持仓量
     )
 ```
-## 接口
 
-> 为简化错误处理，接口方法不同过抛异常来通知出错，而把错误消息通过返回值返回给用户。函数的返回值是一个长度为2的数组（执行结果，错误消息）。如果第一个值不存在（python中为None, scala中为null），第二个值为出错原因。
-> 
-> ```Python
-> Python 例子：
-> q, msg = dapi.quote('000001.SH')
-> if not q :
-> 	print "Error", msg
-> else:
-> 	do something
->```
-
-### 初始化
-
-通过TQuantApi对象得到DataApi对象。TQuantApi中维持一个TCP通道，DataApi和TradeApi可以共用该通道。
-
-Python 代码
-```Python
-tqapi = tquant_api.TQuantApi("tcp://127.0.0.1:1001")
-dapi = tqapi.data_api
-```
-Scala代码
-```scala
-tqapi = new xtz.tquant.api.scala.TQuantApi("tcp://127.0.0.1:1001")
-dapi = tqapi.dataApi
-```
-
-### 取行情快照
-```scala
-def quote (code: String) : (MarketQuote, String)
-```
-取最新的行情
-
-### 取K线
-```scala
-def bar (code : String,
-         cycle : String,
-         trading_day: Int = 0,
-         price_adj : String = "",
-         align : Boolean = True) : (Seq[Bar], String)
-```
-取当天的实时bar或者某个交易日的bar。
 
 参数：
 * code     代码
@@ -154,7 +150,7 @@ def bar (code : String,
 ```scala
 def tick(code: String, trading_day : Int = 0) : (Seq[MarketQuote], String)
 ```
-取当天的实时bar或者某个交易日的bar。
+取当天的实时tick或者某个交易日的tick。Scala返回Quote的数组，Python返回Pandas.DataFrame。
 
 参数：
 * code              代码
@@ -223,5 +219,4 @@ def set_error_mode(self, mode) : pass
 * mode
    * "inline"           通过返回值返回错误消息，缺省模式
    * “exception"    通过异常通知错误，返回值中只有函数结果，适用于Python的交互模式
-
 
