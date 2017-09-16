@@ -1,3 +1,34 @@
+```scala
+trait TradeApi {
+
+    def queryAccountStatus  () : (Seq[AccountInfo], String)
+
+    def queryBalance (account_id: String) : (Balance, String)
+
+    def queryOrders( account_id : String) : (Seq[Order], String)
+
+    def queryTrades(account_id: String) : (Seq[Trade], String)
+
+    def queryPosition( account_id : String) : (Seq[Position], String)
+
+    def placeOrder(account_id: String, code: String, price : Double, size: Int,
+                   action: String,
+                   order_id : Int = 0) : (OrderID, String)
+
+    def cancelOrder(account_id: String, code: String,
+                    entrust_no: String = "",
+                    order_id:  Int = 0) : (Boolean, String)
+
+    def query(account_id: String, command: String, params:String = "") : (String, String)
+    def setCallback(callback: Callback)
+}
+
+trait Callback {
+    def onOrderStatus    (order   : Order)
+    def onOrderTrade     (trade   : Trade)
+    def onAccountStatus  (account : AccountInfo)
+}
+```
 ## 字段说明
 
 ### 委托动作 entrust_action
