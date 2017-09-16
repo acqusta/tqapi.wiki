@@ -28,12 +28,12 @@
 
 Python 代码
 ```Python
-tqapi = tquant_api.TQuantApi("tcp://127.0.0.1:1001")
+tqapi = tquant_api.TQuantApi("tcp://127.0.0.1:10001")
 dapi = tqapi.data_api
 ```
 Scala代码
 ```scala
-tqapi = new xtz.tquant.api.scala.TQuantApi("tcp://127.0.0.1:1001")
+tqapi = new xtz.tquant.api.scala.TQuantApi("tcp://127.0.0.1:10001")
 dapi = tqapi.dataApi
 ```
 
