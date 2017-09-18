@@ -42,9 +42,11 @@ trait Callback {
 
 Cover 变化: CoverToday, CoverYesterday
 
-Sell 变化 : SellToday, SellToday
+Sell 变化 : SellToday, SellYesterday
 
-> 只有上期所支持 CoverToday, CoverYesterday, SellToday, SellToday。中金所、大商所和郑商所平仓指令都是优先平今。
+> 只有上期所支持 CoverToday, CoverYesterday, SellToday, SellYesterday，Cover/Sell效果是CoverYesterday/SellYesterday。
+>
+> 中金所、大商所和郑商所平仓指令都是优先平今,即CoverYesterday/SellYesterday等于CoverToday/SellToday。
 
 ### 订单状态 order_status
 
