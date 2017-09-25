@@ -181,7 +181,7 @@ def queryPosition( account_id : String) : (Seq[Position], String)
 
 Python
 ```python
-def query_position()
+def query_position(account_id)
 ```
 查询最新持仓. Scala接口返回 Position数组，Python接口返回 pd.Dataframe。
 ```scala
@@ -189,8 +189,10 @@ case class Position (
         account_id     : String ,   // 帐号编号
         code           : String ,   // 证券代码
         name           : String ,   // 证券名称
-        current_size   : Long   ,   // 当前数量
-        enable_size    : Long   ,   // 可用（可交易）数量，
+        current_size   : Long   ,   // 当前持仓
+        enable_size    : Long   ,   // 可用（可交易）数量
+        today_size     : Long   ,   // 今日持仓
+        init_size      : Long   ,   // 初始持仓
         side           : String ,   // 持仓方向，股票的持仓方向为 Long, 期货分 Long, Short
         cost           : Double ,   // 成本
         cost_price     : Double ,   // 成本价格
@@ -199,6 +201,11 @@ case class Position (
         margin         : Double     // 保证金
     )
 ```
+
+* 股票：current_size, enable_size有效
+* 期货: current_size, enable_size, today_size, init_size 有效
+     昨天仓位 = current_size - today_size
+> 上期所可以准确计算出昨仓和今仓，其他期货交易所不准确并且不支持平昨指令。
 
 ## 下单
 Scala
