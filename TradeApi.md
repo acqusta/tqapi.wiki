@@ -204,7 +204,7 @@ case class Position (
 
 * 股票：current_size, enable_size有效
 * 期货: current_size, enable_size, today_size, init_size 有效
-     昨天仓位 = current_size - today_size
+>  昨天仓位 = current_size - today_size
 > 上期所可以准确计算出昨仓和今仓，其他期货交易所不准确并且不支持平昨指令。
 
 ## 下单
