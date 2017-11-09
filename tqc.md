@@ -15,6 +15,37 @@ D:\tquant\tqc 的目录
 ```
 api 中存放一份APi源码，可以从github中取最新版本。
 
+## 配置
+
+* etc/tqc.conf
+```
+{
+    "tksvr_addr": "tcp://tquant.oicp.net:10013",
+    "tdsvr_addr": "tcp://tquant.oicp.net:10003",
+
+    //"tksvr_addr": "tcp://127.0.0.1:10013",
+    //"tdsvr_addr": "tcp://127.0.0.1:10003",
+
+    "svr_port"  : 10001,
+    "svr_ip"    : "127.0.0.1",  // 修改成  "0.0.0.0"，可以从其他机器访问这个服务
+
+    "http_port" : 7080,         // 配置端口，如果冲突改成其他端口
+    "http_ip"   : "127.0.0.1"
+}
+```
+
+* etc/tqc_codes.txt
+
+tqc在登录成功后会自动订阅改文件中代码。
+
+```
+000001.SH
+399001.SZ
+600000.SH
+000001.SZ
+IF1711.CFE
+```
+
 ## 运行
 运行 tqc.exe，程序在7080端口启动http服务用于参数配置。Windows上会自动打开浏览器，
 
