@@ -17,9 +17,9 @@ tqc-api 为tqc的API，它有两个接口：行情接口和交易接口。
 
 ## 行情接口
 * [DataApi](DataApi)
-* [DataApiPython](Python 例子)
-* [TradeApiPython](Scala 例子)
+* [Python 例子](DataApiPython)
+* Scala 例子
 
 ## 交易接口
 * [TradeApi](TradeApi)
-* 例子
+* [Python 例子](TradeApiPython)
