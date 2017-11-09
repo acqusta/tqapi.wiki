@@ -20,7 +20,7 @@ api 中存放一份APi源码，可以从github中取最新版本。
 
 请使用**Chrome浏览器**访问http://127.0.0.1:7080/ 。其他浏览器有兼容性问题，不建议使用。
 
-![startup](../images/startup.png)
+![startup](wiki/images/startup.png)
 
 ### 登录
 使用自己的帐号或者测试帐号登录系统
