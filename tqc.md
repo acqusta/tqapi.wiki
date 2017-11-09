@@ -41,7 +41,7 @@ api 中存放一份APi源码，可以从github中取最新版本。
 
 * 股票帐号
 
-  如果有通讯密码，认证类型选择“通讯密码”，否则选择SSL
+  如果有通讯密码，认证类型选择“通讯密码”，否则选择SSL。
 
   ![stock_cfg](images/stock_cfg.png)
 
@@ -54,10 +54,11 @@ api 中存放一份APi源码，可以从github中取最新版本。
 
   ![ctp_position](images/ctp_position.png)
 
-
 * 当日交易
-* ![ctp_order](images/ctp_order.png)
-* 行情
-  行情订阅界面是供用户查询行情推送是否正常，并不是行情软件。
-* ![marketdata](images/marketdata.png)
+
+  ![ctp_order](images/ctp_order.png)
+
+* 行情订阅情况
+
+  ![marketdata](images/marketdata.png)
 
