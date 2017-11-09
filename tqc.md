@@ -26,7 +26,7 @@ api 中存放一份APi源码，可以从github中取最新版本。
 使用自己的帐号或者测试帐号登录系统
 测试帐号 demo 密码 123456
 
-![login](../images/login.png)
+![login](images/login.png)
 
 
 ### 配置交易帐号
@@ -36,28 +36,28 @@ api 中存放一份APi源码，可以从github中取最新版本。
 
 * 期货帐号
 
-  ![ctp_cfg](../images/ctp_cfg.png)
+  ![ctp_cfg](images/ctp_cfg.png)
 
 
 * 股票帐号
 
   如果有通讯密码，认证类型选择“通讯密码”，否则选择SSL
 
-  ![stock_cfg](../images/stock_cfg.png)
+  ![stock_cfg](images/stock_cfg.png)
 
 ## 查询
 * 交易帐号状态
 
-  ![account_home](../images/account_home.png)
+  ![account_home](images/account_home.png)
 
 * 持仓
 
-  ![ctp_position](../images/ctp_position.png)
+  ![ctp_position](images/ctp_position.png)
 
 
 * 当日交易
-* ![ctp_order](../images/ctp_order.png)
+* ![ctp_order](images/ctp_order.png)
 * 行情
   行情订阅界面是供用户查询行情推送是否正常，并不是行情软件。
-* ![marketdata](../images/marketdata.png)
+* ![marketdata](images/marketdata.png)
 
