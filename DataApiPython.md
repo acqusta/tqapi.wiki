@@ -32,6 +32,8 @@ print r
 
     None
     ['000001.SH', '600000.SH', 'rb.SHF', 'rb1005.SHF', 'rb1010.SHF', 'rb1101.SHF', 'rb1105.SHF', 'rb1110.SHF', 'rb1201.SHF', 'rb1205.SHF', 'rb1210.SHF', 'rb1301.SHF', 'rb1305.SHF', 'rb1310.SHF', 'rb1401.SHF', 'rb1405.SHF', 'rb1410.SHF', 'rb1501.SHF', 'rb1505.SHF', 'rb1510.SHF', 'rb1601.SHF', 'rb1605.SHF', 'rb1610.SHF', 'rb1701.SHF', 'rb1705.SHF', 'rb1710.SHF', 'rb1801.SHF', 'rb1805.SHF']
+    
+
 
 ```python
 # 取最新行情
@@ -39,7 +41,12 @@ q, msg = dapi.quote('rb1801.SHF')
 print msg
 q
 ```
+
     None
+    
+
+
+
 
     {'ask1': 3765.0,
      'ask2': 0.0,
@@ -91,25 +98,10 @@ bars.tail()
 ```
 
     None
-    
-
-
 
 
 <div>
-<style>
-    .dataframe thead tr:only-child th {
-        text-align: right;
-    }
 
-    .dataframe thead th {
-        text-align: left;
-    }
-
-    .dataframe tbody tr th {
-        vertical-align: top;
-    }
-</style>
 <table border="1" class="dataframe">
   <thead>
     <tr style="text-align: right;">
@@ -219,19 +211,6 @@ ticks.tail()[['date','time','last','ask1','bid1','volume','turnover']]
 
 
 <div>
-<style>
-    .dataframe thead tr:only-child th {
-        text-align: right;
-    }
-
-    .dataframe thead th {
-        text-align: left;
-    }
-
-    .dataframe tbody tr th {
-        vertical-align: top;
-    }
-</style>
 <table border="1" class="dataframe">
   <thead>
     <tr style="text-align: right;">
@@ -317,19 +296,6 @@ bar.tail()
 
 
 <div>
-<style>
-    .dataframe thead tr:only-child th {
-        text-align: right;
-    }
-
-    .dataframe thead th {
-        text-align: left;
-    }
-
-    .dataframe tbody tr th {
-        vertical-align: top;
-    }
-</style>
 <table border="1" class="dataframe">
   <thead>
     <tr style="text-align: right;">
@@ -419,27 +385,9 @@ bar, msg = dapi.bar('000001.SH', '1m', trading_day=20171101)
 print msg
 bar.tail()
 ```
-
     None
-    
-
-
-
 
 <div>
-<style>
-    .dataframe thead tr:only-child th {
-        text-align: right;
-    }
-
-    .dataframe thead th {
-        text-align: left;
-    }
-
-    .dataframe tbody tr th {
-        vertical-align: top;
-    }
-</style>
 <table border="1" class="dataframe">
   <thead>
     <tr style="text-align: right;">
@@ -543,25 +491,8 @@ ticks.tail()[['date','time','last','ask1','bid1','volume','turnover']]
 ```
 
     None
-    
-
-
-
 
 <div>
-<style>
-    .dataframe thead tr:only-child th {
-        text-align: right;
-    }
-
-    .dataframe thead th {
-        text-align: left;
-    }
-
-    .dataframe tbody tr th {
-        vertical-align: top;
-    }
-</style>
 <table border="1" class="dataframe">
   <thead>
     <tr style="text-align: right;">
@@ -663,3 +594,4 @@ dapi.set_on_quote(on_quote)
     quote: rb1801.SHF 20171109 134505500 3764.0 1520046 3764.0 3763.0
     quote: rb1805.SHF 20171109 134505500 3756.0 4091358 3757.0 3756.0
     quote: 000001.SH 20171109 134503000 3414.03 10685046900 0.0 0.0
+    
